@@ -140,6 +140,8 @@ services.gvfs.enable = true;
     parted
 
     ncdu #disk usage
+    bemoji
+    wl-clipboard
   ];
 
 # ────────────────────── boot ──────────────────────
