@@ -238,6 +238,8 @@ riverctl map normal Super A spawn "ANKI_WAYLAND=1 anki &"
 # riverctl map normal Mod1 Space spawn fuzzel
 # riverctl map normal Alt Tab spawn fuzzel
 riverctl map normal Alt Return spawn fuzzel
+# Emoji picker с fuzzel
+riverctl map normal Alt backslash spawn 'BEMOJI_PICKER_CMD="fuzzel -d -w 40 -l 45" bemoji'
 
 # ────────────────────── Monitors ──────────────────────
 # what I'm have?

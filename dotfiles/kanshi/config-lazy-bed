@@ -1,0 +1,9 @@
+profile docked-rotated {
+    output eDP-1 {
+        enable
+        position 0,0
+        scale 1.0
+        transform 180
+        mode 1440x900@60Hz
+    }
+}
