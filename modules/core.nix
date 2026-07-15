@@ -3,6 +3,7 @@
 {
 # ────────────────────── kernel ──────────────────────
   boot.kernelPackages = pkgs.linuxPackages_zen; # лучший варинат
+  # boot.kernelPackages = pkgs.linuxPackages_latest;
   # boot.kernelPackages = pkgs.linuxPackages_xanmod_latest; # быстрее чем zen, может лагать звук.
 
 # ────────────────────── sound prior and users tasks prior ──────────────────────
@@ -90,6 +91,7 @@ programs.localsend.enable = true;
 # ────────────────────── for nautilus for trash ──────────────────────
 services.gvfs.enable = true;
 
+
 # ────────────────────── pkgs ──────────────────────
   environment.systemPackages = with pkgs; [
     git
@@ -142,6 +144,8 @@ services.gvfs.enable = true;
     ncdu #disk usage
     bemoji
     wl-clipboard
+
+    pciutils
   ];
 
 # ────────────────────── boot ──────────────────────

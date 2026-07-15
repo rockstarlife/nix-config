@@ -205,16 +205,26 @@ riverctl map normal Alt S spawn "fcitx5-remote -s pinyin&" # → китайск�
 # riverctl map normal Shift+Alt Space spawn "fcitx5-remote -s keyboard-ru&"   # → русский
 
 # riverctl keyboard-layout -options "grp:win_space_toggle" "us,ru"
-# google chrome turbo
+# # google chrome turbo
+# riverctl map normal Control Space spawn "google-chrome-stable \
+#     --ozone-platform=wayland \
+#     --enable-features=WaylandWindowDecorations,Vulkan,VaapiVideoDecoder \
+#     --disable-gpu-driver-bug-workarounds \
+#     --ignore-gpu-blocklist \
+#     --enable-gpu-rasterization \
+#     --enable-zero-copy \
+#     --start-fullscreen"
+# # --force-device-scale-factor=1.2"
+
+# for google on gpu
 riverctl map normal Control Space spawn "google-chrome-stable \
-    --ozone-platform=wayland \
-    --enable-features=WaylandWindowDecorations,Vulkan,VaapiVideoDecoder \
-    --disable-gpu-driver-bug-workarounds \
-    --ignore-gpu-blocklist \
-    --enable-gpu-rasterization \
-    --enable-zero-copy \
-    --start-fullscreen"
-# --force-device-scale-factor=1.2"
+          --ozone-platform=wayland \
+      --enable-features=vaapivideodecoder,vaapivideoencoder,waylandwindowdecorations,hardwaremediakeyhandling \
+      --ignore-gpu-blocklist \
+      --enable-gpu-rasterization \
+      --enable-zero-copy \
+      --start-fullscreen"
+#\ --use-gl=angle
 
 # for ungoogled chromium
 riverctl map normal Control+Shift Space spawn "chromium \
