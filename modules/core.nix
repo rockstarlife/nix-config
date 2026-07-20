@@ -33,7 +33,7 @@ security.rtkit.enable = true; # теперь звук в bluetooth устрой�
     nixos.enable = true;
   };
 
-# ────────────────────── sddm ──────────────────────
+# ────────────────────── login in greetd ──────────────────────
 services.xserver.enable = true;
 # services.displayManager.sddm.enable = true;
 # services.displayManager.sddm.wayland.enable = true;
@@ -88,8 +88,8 @@ programs.localsend.enable = true;
 #     allowedUDPPorts = [ 8443 ];   # нужно для UDP-режима (рекомендую оставить)
 #   };
 
-# ────────────────────── for nautilus for trash ──────────────────────
-services.gvfs.enable = true;
+# # ────────────────────── for nautilus for trash ──────────────────────
+# services.gvfs.enable = true;
 
 
 # ────────────────────── pkgs ──────────────────────
@@ -140,11 +140,9 @@ services.gvfs.enable = true;
     exfatprogs
     dosfstools
     parted
-
     ncdu #disk usage
     bemoji
     wl-clipboard
-
     pciutils
   ];
 

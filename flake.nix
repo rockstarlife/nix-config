@@ -6,25 +6,19 @@ inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    # nix-cachyos-kernel = {
-    #   url = "github:xddxdd/nix-cachyos-kernel/release";
-    #   # inputs.nixpkgs.follows = "nixpkgs"; потому что  relese уже его буинарники, собирать не нужно.
-    # };
-
-    catppuccin.url = "github:catppuccin/nix";  # main — unstable, свежий
-    catppuccin.inputs.nixpkgs.follows = "nixpkgs";  # твой stable 25.11
-
-    # nix-openclaw.url = "github:openclaw/nix-openclaw"; # my ai assistant
-    # nix-openclaw.inputs.nixpkgs.follows = "nixpkgs";
-
-
     home-manager = {
       url = "github:nix-community/home-manager/release-25.11";
       inputs.nixpkgs.follows = "nixpkgs";  # ← важно! чтобы не дублировать nixpkgs
   };
+
+    catppuccin.url = "github:catppuccin/nix";  # main — unstable, свежий
+    catppuccin.inputs.nixpkgs.follows = "nixpkgs";  # твой stable 25.11
+ 
+    helium-flake.url = "github:oxcl/nix-flake-helium-browser";
+    helium-flake.inputs.nixpkgs.follows = "unstable";
 };
 
-outputs = { self, nixpkgs, unstable, home-manager, catppuccin, ... } @ inputs: let
+outputs = { self, nixpkgs, unstable, home-manager, catppuccin, helium-flake, ... } @ inputs: let
 
     system = "x86_64-linux"; # прописываем архитектуру один раз.
 
@@ -47,11 +41,11 @@ outputs = { self, nixpkgs, unstable, home-manager, catppuccin, ... } @ inputs: l
         inherit unstablePkgs;
         inherit root;
         inherit inputs;
+        inherit (inputs) helium-flake;
       };   # делаем unstablePkgs, root, inputs доступным во всех модулях как аргумент
 
       modules = [
         ./hosts/nixmac/default.nix # основной файл конфигурации машины
-        # ./modules/cachyos.nix # for cachyos kernels from xddxdd rep.
       ];
     };
 

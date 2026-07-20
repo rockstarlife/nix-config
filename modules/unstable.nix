@@ -1,13 +1,13 @@
-{ config, pkgs, unstablePkgs, ... }:
+{ config, unstablePkgs, ... }:
 
 {
   environment.systemPackages = with unstablePkgs; [
     google-chrome
+    chromium
     firefox
     telegram-desktop
     yt-dlp
     koodo-reader
     # anki-bin
-    discord
   ];
 }

@@ -37,15 +37,15 @@
   #   ];
   # };
   #
-# ────────────────────── pls work on GPU ──────────────────────
-  hardware.graphics = {
-  enable = true;
-  extraPackages = with pkgs; [
-    intel-media-driver   # основной для твоей HD 6000 (Broadwell)
-    mesa                 # на всякий
-    # intel-vaapi-driver # можно добавить, если iHD не встанет
-  ];
-};
+# # ────────────────────── pls work on GPU ──────────────────────
+#   hardware.graphics = {
+#   enable = true;
+#   extraPackages = with pkgs; [
+#     intel-media-driver   # основной для твоей HD 6000 (Broadwell)
+#     mesa                 # на всякий
+#     # intel-vaapi-driver # можно добавить, если iHD не встанет
+#   ];
+# };
 
 environment.sessionVariables = {
   LIBVA_DRIVER_NAME = "iHD";

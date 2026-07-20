@@ -1,5 +1,5 @@
 
-{ config, pkgs, unstablePkgs, ... }:
+{ config, pkgs, unstablePkgs, inputs, helium-flake, ... }:
 
 {
   imports = [
@@ -10,9 +10,9 @@
     ../../modules/river.nix
     ../../modules/unstable.nix
     ../../modules/block-list.nix
-    # ../../modules/cachyos.nix
     ../../modules/input-method.nix
     ../../modules/languages.nix
+    ../../modules/helium-browser.nix
     # ../../modules/stable.nix
   ];
 
@@ -23,4 +23,9 @@
   i18n.defaultLocale = "en_US.UTF-8";
 
   system.stateVersion = "25.11";
+
+  # Overlay только в одном месте
+    nixpkgs.overlays = [
+      inputs.helium-flake.overlays.default
+    ];
 }
