@@ -1,4 +1,4 @@
-{ config, unstablePkgs, helium-flake, ... }:
+{ config, pkgs, unstablePkgs, helium-flake, ... }:
 
 {
   environment.systemPackages = with pkgs; [
