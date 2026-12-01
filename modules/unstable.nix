@@ -8,6 +8,7 @@
     telegram-desktop
     yt-dlp
     koodo-reader
+    appflowy
     # anki-bin
   ];
 }

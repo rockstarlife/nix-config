@@ -1,9 +1,11 @@
 { config, pkgs, ... }:
 
 {
+
 # ────────────────────── kernel ──────────────────────
   boot.kernelPackages = pkgs.linuxPackages_zen; # лучший варинат
   # boot.kernelPackages = pkgs.linuxPackages_latest;
+  # boot.kernelPackages = pkgs.linuxPackages;
   # boot.kernelPackages = pkgs.linuxPackages_xanmod_latest; # быстрее чем zen, может лагать звук.
 
 # ────────────────────── sound prior and users tasks prior ──────────────────────
@@ -144,6 +146,7 @@ programs.localsend.enable = true;
     bemoji
     wl-clipboard
     pciutils
+    wlr-randr
   ];
 
 # ────────────────────── boot ──────────────────────

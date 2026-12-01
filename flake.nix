@@ -25,6 +25,9 @@ outputs = { self, nixpkgs, unstable, home-manager, catppuccin, helium-flake, ...
     pkgs = import nixpkgs { # стабильная ветка суем ее в переменную pkgs.
       inherit system; # наша архитектура в переменной.
       config.allowUnfree = true; # даем доступ к проприетарным пакетам.
+      config.permittedInsecurePackages = [ # for helium-flake
+        "electron-41.10.6"
+  ];
     };
 
     unstablePkgs = import unstable { # не стабильная ветка суем ее в переменную unstablePkgs.
