@@ -218,7 +218,7 @@ riverctl map normal Alt S spawn "fcitx5-remote -s pinyin&" # → китайск�
 
 # for google on gpu
 riverctl map normal Control Space spawn "google-chrome-stable \
-          --ozone-platform=wayland \
+      --ozone-platform=wayland \
       --enable-features=vaapivideodecoder,vaapivideoencoder,waylandwindowdecorations,hardwaremediakeyhandling \
       --ignore-gpu-blocklist \
       --enable-gpu-rasterization \
@@ -226,16 +226,22 @@ riverctl map normal Control Space spawn "google-chrome-stable \
       --start-fullscreen"
 #\ --use-gl=angle
 
+riverctl map normal Control+Alt Space spawn "helium \
+      --ozone-platform=wayland \
+      --enable-features=vaapivideodecoder,vaapivideoencoder,waylandwindowdecorations,hardwaremediakeyhandling \
+      --ignore-gpu-blocklist \
+      --enable-gpu-rasterization \
+      --enable-zero-copy \
+      --start-fullscreen"
+
 # for ungoogled chromium
 riverctl map normal Control+Shift Space spawn "chromium \
     --ozone-platform=wayland \
-    --enable-features=WaylandWindowDecorations,Vulkan,VaapiVideoDecoder,VaapiVideoDecodeLinuxGL,VaapiIgnoreDriverChecks \
-    --use-gl=angle \
-    --use-angle=vulkan \
-    --enable-gpu-rasterization \
-    --enable-zero-copy \
-    --ignore-gpu-blocklist \
-    --start-fullscreen"
+      --enable-features=vaapivideodecoder,vaapivideoencoder,waylandwindowdecorations,hardwaremediakeyhandling \
+      --ignore-gpu-blocklist \
+      --enable-gpu-rasterization \
+      --enable-zero-copy \
+      --start-fullscreen"
 
 # ────────────────────── Koodo Reader ──────────────────────
 riverctl map normal Super Z spawn "koodo-reader --ozone-platform=wayland --enable-features=WaylandWindowDecorations,UseOzonePlatform"
@@ -255,6 +261,9 @@ riverctl map normal Alt backslash spawn 'BEMOJI_PICKER_CMD="fuzzel -d -w 40 -l 4
 # what I'm have?
 # HDMI-A-1 1920x1080@100Hz
 # eDP-1 1440x900@59.996Hz
+
+# ────────────────────── wlr-rander ──────────────────────
+# riverctl spawn "wlr-randr --output HDMI-A-1 --on --pos 0,0 --scale 1.0 --mode 1920x1080@100Hz --transform normal --output eDP-1 --off"
 
 # ────────────────────── Kanshi ──────────────────────
 # riverctl spawn "kanshi -c ~/.config/kanshi/config"
@@ -372,7 +381,9 @@ riverctl input pointer-1452-657-bcm5974 click-method button-areas
 # ────────────────────── Cursor Tuning ──────────────────────
 # скрытие курсора.
 # riverctl hide-cursor when-typing enabled
-riverctl hide-cursor timeout 3000
+
+riverctl hide-cursor timeout 3000 # скрыть курсор
+
 # riverctl hide-cursor timeout 10000
 # Babita theme size can be 16 20 22 24 28 32 40 48 56 64 72 80 88 96
 # riverctl xcursor-theme "Bibata-Modern-Classic" 24
